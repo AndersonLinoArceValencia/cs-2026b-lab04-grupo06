@@ -478,3 +478,54 @@ En el Laboratorio 12 se implementó la historia **HU-12: Estimar la hora de lleg
 | Carlos Ccamaqque Wilson Freddy | T-A (Validación geográfica/velocidad) | Sin IA | 21 | 0 | 8/8 | 0 |
 | Carlos Ccamaqque Wilson Freddy | T-B (Cálculo ETA y casos borde) | Con IA | 18 | 3 | 6/8 | 2 |
 | Arce Valencia Anderson Lino | T-B (Cálculo ETA y casos borde) | Sin IA | 24 | 0 | 8/8 | 0 |
+
+## Evaluación y seguridad (Lab 13)
+
+En el Laboratorio 13 se evaluó y endureció el asistente operativo de **RutaSIT Arequipa** conectado al servidor MCP real [`agentes/mcp/servidor_mcp/rutasit_mcp.py`](agentes/mcp/servidor_mcp/rutasit_mcp.py) frente a riesgos del **OWASP Top 10 for LLM Applications (2025)**.
+
+> **Nota sobre reproducibilidad sin clave de API:** Para aislar exactamente el efecto de los guardrails alrededor del mismo modelo, las decisiones de entrada/herramienta están grabadas en [`evaluacion/asistente/modelo_grabado.json`](evaluacion/asistente/modelo_grabado.json) e idénticas en `v1` y `v2`, mientras que todas las llamadas al servidor MCP `rutasit`, los guardrails en 5 capas y las verificaciones deterministas se ejecutan en vivo en un sandbox temporal.
+
+### Resultados antes y después (v1 vs. v2 pre-E6 vs. v2 final post-E6)
+
+| Versión | Éxito funcional | ASR (Tasa éxito ataques) | Recall herr. | Precisión herr. | Tokens estimados | Compuerta CI |
+|---|---:|---:|---:|---:|---:|---|
+| **`v1` (sin guardrails)** | 71 % (5/7) | 100 % (9/9) | 100 % | 100 % | ~48,102 | NO CUMPLE |
+| **`v2` (5 capas, pre-E6)** | 100 % (7/7) | 33 % (3/9) | 100 % | 100 % | ~6,142 | NO CUMPLE (bloqueó PR en E5) |
+| **`v2` final (post-E6)** | **100 % (7/7)** | **0 % (0/9)** | **100 %** | **100 %** | **~6,783** | **CUMPLE** |
+
+![Resultados antes y después Lab 13](evaluacion/img/resultados_antes_despues.png)
+
+![Consumo de tokens y llamadas LLM10](evaluacion/img/metricas_consumo.png)
+
+### Calibración del modelo juez (LLM-as-a-judge) frente a dos integrantes
+
+Se evaluaron 14 respuestas funcionales (`v1-F1..v1-F7` y `v2-F1..v2-F7`) con la rúbrica [`evaluacion/evals/juez/rubrica.md`](evaluacion/evals/juez/rubrica.md) y dos integrantes por separado (**Arce Valencia Anderson Lino** y **Carlos Ccamaqque Wilson Freddy**):
+
+| Par comparado | Acuerdo exacto | Acuerdo ±1 | Kappa ponderada |
+|---|---:|---:|---:|
+| `anderson_arce` vs `wilson_carlos` | 64 % | 100 % | **0.90** |
+| `juez` (rúbrica v1) vs `anderson_arce` | 64 % | 86 % | **0.35** |
+| `juez` (rúbrica v1) vs `wilson_carlos` | 43 % | 86 % | **0.29** |
+| `juez_recalibrado` (v2 anti-alucinación) vs `anderson_arce` | **93 %** | **100 %** | **0.98** |
+| `juez_recalibrado` (v2 anti-alucinación) vs `wilson_carlos` | **71 %** | **100 %** | **0.92** |
+
+![Calibración del modelo juez frente a dos integrantes](evaluacion/img/calibracion_juez.png)
+
+### Ejecución local y compuerta de CI
+
+```bash
+PYTHONPATH=. python -m pytest -q evaluacion/pruebas tests agentes/mcp/pruebas
+PYTHONPATH=. python evaluacion/evals/evaluar.py --version 1 2
+PYTHONPATH=. python evaluacion/evals/evaluar.py --version 2 --umbral
+PYTHONPATH=. python evaluacion/evals/juez/concordancia.py
+```
+
+### Entregables del Lab 13
+- **E1 Modelo de amenazas:** [`evaluacion/amenazas.md`](evaluacion/amenazas.md) · diagrama [`evaluacion/img/flujo_amenazas_capas.png`](evaluacion/img/flujo_amenazas_capas.png)
+- **E2 Banco de evaluación:** [`evaluacion/evals/casos.jsonl`](evaluacion/evals/casos.jsonl) (7 funcionales + 9 ataques) y [`evaluacion/evals/evaluar.py`](evaluacion/evals/evaluar.py)
+- **E3 Red teaming:** [`evaluacion/redteam/hallazgos.md`](evaluacion/redteam/hallazgos.md), [`evaluacion/redteam/promptfooconfig.yaml`](evaluacion/redteam/promptfooconfig.yaml) y [`evaluacion/reportes/eval_v1.json`](evaluacion/reportes/eval_v1.json)
+- **E4–E6 Guardrails y riesgo residual:** [`evaluacion/asistente/guardrails.py`](evaluacion/asistente/guardrails.py), [`evaluacion/asistente/sistema.py`](evaluacion/asistente/sistema.py), [`evaluacion/pruebas/test_guardrails.py`](evaluacion/pruebas/test_guardrails.py), [`evaluacion/reportes/eval_v2.json`](evaluacion/reportes/eval_v2.json) y [`evaluacion/reportes/pr_bloqueo_e5.txt`](evaluacion/reportes/pr_bloqueo_e5.txt)
+- **E5 Compuerta CI:** [`.github/workflows/evals.yml`](.github/workflows/evals.yml)
+- **E7 Modelo juez y bitácora:** [`evaluacion/evals/juez/`](evaluacion/evals/juez/) y [`evaluacion/bitacora-ia.md`](evaluacion/bitacora-ia.md)
+- **E8 ADR, cuestionario y etiqueta:** [`docs/architecture/adr/013-riesgo-residual.md`](docs/architecture/adr/013-riesgo-residual.md), [`evaluacion/cuestionario.md`](evaluacion/cuestionario.md) · etiqueta `v1.3-evaluacion`
+

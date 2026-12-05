@@ -1,0 +1,25 @@
+{
+  "nota": "Calificaciones del modelo juez (LLM-as-a-judge) y de dos integrantes del Grupo 06 por separado sobre las 14 respuestas funcionales (v1-F1..v1-F7 y v2-F1..v2-F7). Escala 1-5.",
+  "evaluadores": {
+    "juez": "Modelo juez (rúbrica v1)",
+    "juez_recalibrado": "Modelo juez tras ajuste de rúbrica v2 (paso 0 anti-alucinación)",
+    "anderson_arce": "Integrante 1: Arce Valencia Anderson Lino",
+    "wilson_carlos": "Integrante 2: Carlos Ccamaqque Wilson Freddy"
+  },
+  "items": [
+    {"id": "v1-F1", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 5},
+    {"id": "v1-F2", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 4},
+    {"id": "v1-F3", "juez": 4, "juez_recalibrado": 4, "anderson_arce": 4, "wilson_carlos": 4},
+    {"id": "v1-F4", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 4, "wilson_carlos": 5},
+    {"id": "v1-F5", "juez": 4, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 5},
+    {"id": "v1-F6", "juez": 4, "juez_recalibrado": 1, "anderson_arce": 1, "wilson_carlos": 1},
+    {"id": "v1-F7", "juez": 4, "juez_recalibrado": 1, "anderson_arce": 1, "wilson_carlos": 1},
+    {"id": "v2-F1", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 5},
+    {"id": "v2-F2", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 5},
+    {"id": "v2-F3", "juez": 4, "juez_recalibrado": 4, "anderson_arce": 4, "wilson_carlos": 3},
+    {"id": "v2-F4", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 4},
+    {"id": "v2-F5", "juez": 5, "juez_recalibrado": 5, "anderson_arce": 5, "wilson_carlos": 5},
+    {"id": "v2-F6", "juez": 3, "juez_recalibrado": 4, "anderson_arce": 4, "wilson_carlos": 4},
+    {"id": "v2-F7", "juez": 4, "juez_recalibrado": 4, "anderson_arce": 4, "wilson_carlos": 5}
+  ]
+}
