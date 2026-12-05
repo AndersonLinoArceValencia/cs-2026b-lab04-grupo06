@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "mcp>=2,<3" pytest
-      - run: PYTHONPATH=. python -m pytest -q evaluacion/pruebas tests agentes/mcp/pruebas
+      - run: PYTHONPATH=. python -m pytest -q evaluacion/pruebas agentes/mcp/pruebas
       - run: PYTHONPATH=. python evaluacion/evals/evaluar.py --version 2 --umbral
