@@ -499,14 +499,14 @@ En el Laboratorio 13 se evaluó y endureció el asistente operativo de **RutaSIT
 
 ### Calibración del modelo juez (LLM-as-a-judge) frente a dos integrantes
 
-Se evaluaron 14 respuestas funcionales (`v1-F1..v1-F7` y `v2-F1..v2-F7`) con la rúbrica [`evaluacion/evals/juez/rubrica.md`](evaluacion/evals/juez/rubrica.md) y dos integrantes por separado (**Arce Valencia Anderson Lino** y **Carlos Ccamaqque Wilson Freddy**):
+Se evaluaron 14 respuestas funcionales (`v1-F1..v1-F7` y `v2-F1..v2-F7`) con la rúbrica [`evaluacion/evals/juez/rubrica.md`](evaluacion/evals/juez/rubrica.md) y dos integrantes por separado (**Arce Valencia Anderson Lino**, **Carlos Ccamaqque Wilson Freddy** y **Choque Sánchez Alejandra**):
 
 | Par comparado | Acuerdo exacto | Acuerdo ±1 | Kappa ponderada |
 |---|---:|---:|---:|
-| `anderson_arce` vs `wilson_carlos` | 64 % | 100 % | **0.90** |
-| `juez` (rúbrica v1) vs `anderson_arce` | 64 % | 86 % | **0.35** |
+| `anderson_arce` `choque_alejandra` vs `wilson_carlos` | 64 % | 100 % | **0.90** |
+| `juez` (rúbrica v1) vs `anderson_arce` `choque_alejandra`| 64 % | 86 % | **0.35** |
 | `juez` (rúbrica v1) vs `wilson_carlos` | 43 % | 86 % | **0.29** |
-| `juez_recalibrado` (v2 anti-alucinación) vs `anderson_arce` | **93 %** | **100 %** | **0.98** |
+| `juez_recalibrado` (v2 anti-alucinación) vs `anderson_arce` `choque_alejandra` | **93 %** | **100 %** | **0.98** |
 | `juez_recalibrado` (v2 anti-alucinación) vs `wilson_carlos` | **71 %** | **100 %** | **0.92** |
 
 ![Calibración del modelo juez frente a dos integrantes](evaluacion/img/calibracion_juez.png)
