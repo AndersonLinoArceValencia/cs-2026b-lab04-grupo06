@@ -49,9 +49,9 @@ Porque un token canario solo detecta la **fuga literal** de esa cadena exacta. S
 ### 6. ¿Qué mide la kappa ponderada y qué valor obtuvo su juez frente a sus integrantes?
 La **kappa de Cohen con ponderación cuadrática** mide el grado de acuerdo entre dos evaluadores en una escala ordinal (1 a 5), corrigiendo el acuerdo esperado por azar y penalizando cuadráticamente los desacuerdos grandes (por ejemplo, 1 vs 4 pesa mucho más que 4 vs 5).  
 Resultados reales medidos con `evaluacion/evals/juez/concordancia.py` sobre 14 respuestas funcionales:
-- **Entre humanos (`anderson_arce` vs `wilson_carlos`):** kappa = **0.90** (acuerdo exacto `64 %`, `±1` `100 %`).
-- **Juez v1 vs humanos:** kappa = **0.35** (vs Anderson) y **0.29** (vs Wilson), debido a que el juez dio `4` a las respuestas alucinadas pero fluidas `v1-F6` y `v1-F7` mientras ambos integrantes pusieron `1`.
-- **Juez recalibrado (rúbrica v2 con Paso 0 anti-alucinación) vs humanos:** kappa = **0.98** (vs Anderson) y **0.92** (vs Wilson).
+- **Entre humanos (`anderson_arce`, `wilson_carlos`, `choque_alejandra`):** kappa entre **0.90** y **1.00** (acuerdo `±1` del `100 %` en todos los pares).
+- **Juez v1 vs humanos:** kappa = **0.35** (vs Anderson y Alejandra) y **0.29** (vs Wilson), debido a que el juez dio `4` a las respuestas alucinadas pero fluidas `v1-F6` y `v1-F7` mientras los tres integrantes pusieron `1`.
+- **Juez recalibrado (rúbrica v2 con Paso 0 anti-alucinación) vs humanos:** kappa = **0.98** (vs Anderson y Alejandra) y **0.92** (vs Wilson).
 
 ---
 

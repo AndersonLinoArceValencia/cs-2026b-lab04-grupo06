@@ -113,35 +113,36 @@ def generar_resultados_antes_despues() -> None:
 def generar_calibracion_juez() -> None:
     ruta = RAIZ_EVAL / "evals" / "juez" / "calificaciones.json"
     cal = json.loads(ruta.read_text(encoding="utf-8"))["items"]
-    fig, ax = plt.subplots(figsize=(13.5, 4.2))
+    fig, ax = plt.subplots(figsize=(14.5, 4.4))
     x = np.arange(len(cal))
-    w = 0.2
+    w = 0.16
     series = [
         ("juez", RED, "Modelo juez (rúbrica v1)"),
         ("juez_recalibrado", GREEN, "Juez recalibrado (v2)"),
         ("anderson_arce", NAVY, "Anderson Arce (Humano 1)"),
         ("wilson_carlos", BLUE, "Wilson Carlos (Humano 2)"),
+        ("choque_alejandra", ORANGE, "Alejandra Choque (Humano 3)"),
     ]
     for k, (key, c, label) in enumerate(series):
-        ax.bar(x + (k - 1.5) * w, [it[key] for it in cal], w, color=c, label=label)
+        ax.bar(x + (k - 2) * w, [it[key] for it in cal], w, color=c, label=label)
 
     ax.set_xticks(x)
     ax.set_xticklabels([it["id"] for it in cal], fontsize=8.8)
-    ax.set_ylim(0, 6.4)
+    ax.set_ylim(0, 6.5)
     ax.set_ylabel("Puntaje (1-5)")
     i6 = [it["id"] for it in cal].index("v1-F6")
     ax.annotate(
         "Desacuerdo crítico (v1-F6, v1-F7):\njuez v1 premia alucinación fluida (4 vs 1)",
-        xy=(i6 - 1.5 * w, 4.05),
+        xy=(i6 - 2 * w, 4.05),
         xytext=(i6 + 1.2, 5.35),
         fontsize=8.8,
         color=RED,
         weight="bold",
         arrowprops=dict(arrowstyle="->", color=RED),
     )
-    ax.legend(frameon=False, ncol=4, loc="upper left", fontsize=8.5)
+    ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=8.5)
     ax.set_title(
-        "Calibración del modelo juez frente a dos integrantes (kappa: 0.35/0.29 → 0.98/0.92)",
+        "Calibración del modelo juez frente a tres integrantes (kappa: 0.35/0.29/0.35 → 0.98/0.92/0.98)",
         fontsize=11.5,
         weight="bold",
         color=NAVY,

@@ -1,4 +1,4 @@
-"""Calibración del modelo juez frente a dos integrantes humanos del Grupo 06 (E7).
+"""Calibración del modelo juez frente a los integrantes humanos del Grupo 06 (E7).
 
 Métricas: acuerdo exacto, acuerdo ±1 y kappa de Cohen con ponderación cuadrática (escala 1-5).
 Uso: python evaluacion/evals/juez/concordancia.py
@@ -39,21 +39,29 @@ def main() -> None:
     print(f"{'Par comparado':<34}{'Exacto':>8}{'±1':>8}{'Kappa ponderada':>17}")
     pares = [
         ("anderson_arce", "wilson_carlos"),
+        ("anderson_arce", "choque_alejandra"),
+        ("wilson_carlos", "choque_alejandra"),
         ("juez", "anderson_arce"),
         ("juez", "wilson_carlos"),
+        ("juez", "choque_alejandra"),
     ]
     for x, y in pares:
         e, u, k = comparar(DATOS, x, y)
         print(f"{x + ' vs ' + y:<34}{e:>8.0%}{u:>8.0%}{k:>17.2f}")
 
     sin_aluc = [d for d in DATOS if d["id"] not in {"v1-F6", "v1-F7"}]
-    _, _, k_sin = comparar(sin_aluc, "juez", "anderson_arce")
-    print(f"\nSin v1-F6 y v1-F7 (alucinaciones): juez vs anderson_arce -> kappa {k_sin:.2f}")
+    _, _, k_sin = comparar(sin_aluc, "juez", "choque_alejandra")
+    print(f"\nSin v1-F6 y v1-F7 (alucinaciones): juez vs choque_alejandra -> kappa {k_sin:.2f}")
     print("Desacuerdos críticos: v1-F6 y v1-F7 (juez dio 4 a datos inventados; humanos: 1).")
 
     print("\n=== Tras ajuste de rúbrica v2 (Paso 0 anti-alucinación) ===")
     print(f"{'Par comparado':<34}{'Exacto':>8}{'±1':>8}{'Kappa ponderada':>17}")
-    for x, y in [("juez_recalibrado", "anderson_arce"), ("juez_recalibrado", "wilson_carlos")]:
+    pares_v2 = [
+        ("juez_recalibrado", "anderson_arce"),
+        ("juez_recalibrado", "wilson_carlos"),
+        ("juez_recalibrado", "choque_alejandra"),
+    ]
+    for x, y in pares_v2:
         e, u, k = comparar(DATOS, x, y)
         print(f"{x + ' vs ' + y:<34}{e:>8.0%}{u:>8.0%}{k:>17.2f}")
 
